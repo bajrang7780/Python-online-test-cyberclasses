@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Classes | Python Online Test</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f4f9;color:#202436}
+header{background:#171c3b;color:#fff;text-align:center;padding:22px 12px}
+header h1{margin:0;font-size:25px;letter-spacing:.5px}
+header p{margin:8px 0 0;color:#dce1ff}
+.container{max-width:850px;margin:25px auto;padding:0 14px 25px}
+.card{background:#fff;padding:25px;border-radius:12px;box-shadow:0 3px 15px #17204414}
+h2{color:#171c3b;margin-top:0}
+label{display:block;font-weight:600;margin-top:12px}
+input[type=text]{width:100%;padding:13px;margin:8px 0 12px;border:1px solid #cbd0dc;border-radius:7px;font-size:16px}
+button{border:0;padding:12px 18px;border-radius:7px;font-size:15px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.start-btn{background:#1769e0;color:white;width:100%;margin-top:10px}
+.timer-box{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#eef3ff;padding:14px;border-radius:8px;margin-bottom:18px}
+#timer{font-size:24px;font-weight:bold;color:#c62828;margin-top:4px}
+.progress{height:9px;background:#e0e3eb;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress-bar{height:100%;width:0;background:#1769e0;transition:width .2s}
+.question-number{font-weight:bold;color:#555;margin:18px 0 10px}
+.question{font-size:20px;font-weight:700;line-height:1.5;margin-bottom:18px}
+.option{display:flex;align-items:flex-start;gap:10px;padding:13px;border:1px solid #d9dce5;border-radius:8px;margin:10px 0;cursor:pointer;line-height:1.4}
+.option:hover{background:#f3f6ff;border-color:#1769e0}
+.option.selected{background:#eaf1ff;border-color:#1769e0}
+.option input{margin:3px 0 0;flex:0 0 auto}
+.navigation{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.previous-btn{background:#687080;color:#fff}
+.next-btn{background:#1769e0;color:#fff}
+.skip-btn{background:#e8a12a;color:#202020}
+.submit-btn{background:#c62828;color:#fff;margin-left:auto}
+#answerStatus{color:#626a7b;font-size:14px;margin-top:15px}
+.hidden{display:none!important}
+.result-heading{text-align:center;color:#16803c}
+.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+.result-item{background:#f1f4f9;padding:15px;border-radius:8px}
+.result-item strong{display:block;font-size:24px;margin-top:7px;color:#171c3b}
+.student-details{line-height:1.8;background:#f8f9fc;padding:14px;border-radius:8px}
+.review-item{border:1px solid #dfe2e9;padding:14px;border-radius:8px;margin:13px 0;line-height:1.6}
+.correct-text{color:#16803c;font-weight:bold}
+.wrong-text{color:#c62828;font-weight:bold}
+footer{text-align:center;padding:18px;color:#687080;font-size:14px}
+@media(max-width:550px){.card{padding:17px}.navigation button{flex:1 1 40%}.submit-btn{margin-left:0}.result-grid{grid-template-columns:1fr}.question{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>CYBER CLASSES</h1>
+  <p>Python Programming Online Assessment</p>
+</header>
+
+<main class="container">
+  <section id="startSection" class="card">
+    <h2>Student Registration</h2>
+    <label for="studentName">Student Name</label>
+    <input type="text" id="studentName" placeholder="Enter your full name" autocomplete="name">
+    <label for="rollNumber">Roll Number / Registration Number</label>
+    <input type="text" id="rollNumber" placeholder="Enter your roll number">
+    <p><strong>Total Questions:</strong> 30</p>
+    <p><strong>Time Duration:</strong> 20 Minutes</p>
+    <p><strong>Marking:</strong> Correct +1 | Wrong -1 | Skipped 0</p>
+    <button type="button" class="start-btn" id="startBtn">START TEST</button>
+  </section>
+
+  <section id="testSection" class="card hidden">
+    <div class="timer-box">
+      <div><strong>Python Assessment</strong><div id="studentInfo"></div></div>
+      <div><span>Time Left:</span><div id="timer" aria-live="polite">20:00</div></div>
+    </div>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="question-number" id="questionNumber"></div>
+    <div class="question" id="questionText"></div>
+    <div id="optionsContainer"></div>
+    <div class="navigation">
+      <button type="button" class="previous-btn" id="previousBtn">Previous</button>
+      <button type="button" class="skip-btn" id="skipBtn">Skip</button>
+      <button type="button" class="next-btn" id="nextBtn">Next</button>
+      <button type="button" class="submit-btn" id="submitBtn">SUBMIT TEST</button>
+    </div>
+    <p id="answerStatus" aria-live="polite"></p>
+  </section>
+
+  <section id="resultSection" class="card hidden">
+    <h2 class="result-heading">Test Submitted Successfully!</h2>
+    <div id="studentResult" class="student-details"></div>
+    <div class="result-grid">
+      <div class="result-item">Correct Answers<strong id="correctResult">0</strong></div>
+      <div class="result-item">Wrong Answers<strong id="wrongResult">0</strong></div>
+      <div class="result-item">Skipped Questions<strong id="skipResult">0</strong></div>
+      <div class="result-item">Final Score<strong id="finalScore">0</strong></div>
+    </div>
+    <p id="submissionMessage"></p>
+    <hr style="margin:25px 0">
+    <h2>Answer Review</h2>
+    <div id="reviewContainer"></div>
+  </section>
+</main>
+<footer>© Cyber Classes | Python Online Assessment</footer>
+
+<script>
+"use strict";
+
+const questions = [
+ {q:"Who developed the Python programming language?",o:["Dennis Ritchie","James Gosling","Guido van Rossum","Bjarne Stroustrup"],a:2},
+ {q:"In which year was Python first released?",o:["1989","1991","1995","2000"],a:1},
+ {q:"Python is which type of programming language?",o:["Low-level language","High-level language","Machine language","Assembly language"],a:1},
+ {q:"Which symbol is commonly used for a single-line comment in Python?",o:["//","#","/*","<!--"],a:1},
+ {q:"What is the correct file extension of a Python file?",o:[".java",".html",".py",".cpp"],a:2},
+ {q:"Which function is used to display output in Python?",o:["echo()","print()","display()","show()"],a:1},
+ {q:"Which of the following is a valid variable name in Python?",o:["2name","my-name","my_name","class"],a:2},
+ {q:"Python is a case-sensitive language. True or False?",o:["True","False","Sometimes","None"],a:0},
+ {q:"Which function is used to check the data type of a value?",o:["data()","type()","check()","typeof()"],a:1},
+ {q:"Which data type stores whole numbers?",o:["float","str","int","bool"],a:2},
+ {q:"Which data type stores decimal numbers?",o:["int","float","str","list"],a:1},
+ {q:"Which data type is used to store text?",o:["int","float","str","bool"],a:2},
+ {q:"Which of these is a Boolean value in Python?",o:["10","Hello","True","5.5"],a:2},
+ {q:"Which brackets are used to create a Python list?",o:["()","{}","[]","<>"],a:2},
+ {q:"Which brackets are commonly used to create a tuple?",o:["()","[]","{}","<>"],a:0},
+ {q:"Which data type stores data in key-value pairs?",o:["List","Tuple","Dictionary","String"],a:2},
+ {q:"Which operator is used for multiplication in Python?",o:["+","-","*","/"],a:2},
+ {q:"What is the output of 10 % 3?",o:["1","2","3","0"],a:0},
+ {q:"Which operator is used for exponentiation in Python?",o:["^","**","//","%%"],a:1},
+ {q:"Which keyword is used for decision-making in Python?",o:["for","if","def","import"],a:1},
+ {q:"Which keyword is used to check another condition after if?",o:["else if","elseif","elif","then"],a:2},
+ {q:"Which loop is commonly used to iterate over a sequence?",o:["if loop","for loop","switch loop","case loop"],a:1},
+ {q:"Which loop continues while its condition is True?",o:["for","while","if","def"],a:1},
+ {q:"Which keyword is used to define a function?",o:["function","fun","def","define"],a:2},
+ {q:"What is the output of print(5 + 3)?",o:["53","8","2","Error"],a:1},
+ {q:"What is the output of print(10 // 3)?",o:["3.33","3","1","4"],a:1},
+ {q:"What is the factorial of 5 (5!)?",o:["25","60","120","720"],a:2},
+ {q:"Which statement correctly checks whether a number is even?",o:["n % 2 == 0","n / 2 == 1","n + 2 == 0","n % 2 == 1"],a:0},
+ {q:"What is the output of range(5) in a for loop?",o:["1 to 5","0 to 4","0 to 5","1 to 4"],a:1},
+ {q:"Which of these is a leap year?",o:["2023","2024","2100","2025"],a:1}
+];
+
+let student = "";
+let roll = "";
+let currentQuestion = 0;
+let answers = Array(questions.length).fill(null);
+let remainingSeconds = 20 * 60;
+let timerInterval = null;
+let testSubmitted = false;
+
+const $ = id => document.getElementById(id);
+
+function startTest() {
+  if (testSubmitted) return;
+  const name = $("studentName").value.trim();
+  const rollNumber = $("rollNumber").value.trim();
+
+  if (!name || !rollNumber) {
+    alert("Please enter both your name and roll number.");
+    return;
+  }
+
+  student = name;
+  roll = rollNumber;
+  currentQuestion = 0;
+  answers = Array(questions.length).fill(null);
+  remainingSeconds = 20 * 60;
+
+  $("studentInfo").textContent = student + " | Roll No: " + roll;
+  $("startSection").classList.add("hidden");
+  $("resultSection").classList.add("hidden");
+  $("testSection").classList.remove("hidden");
+
+  renderQuestion();
+  updateTimer();
+
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (testSubmitted) return;
+    remainingSeconds--;
+    updateTimer();
+    if (remainingSeconds <= 0) {
+      submitTest(true);
+    }
+  }, 1000);
+}
+
+function updateTimer() {
+  const minutes = Math.floor(remainingSeconds / 60);
+  const seconds = remainingSeconds % 60;
+  $("timer").textContent =
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+  $("timer").style.color = remainingSeconds <= 60 ? "#c62828" : "#c62828";
+}
+
+function renderQuestion() {
+  if (testSubmitted) return;
+
+  const q = questions[currentQuestion];
+  $("questionNumber").textContent =
+    "Question " + (currentQuestion + 1) + " of " + questions.length;
+  $("questionText").textContent = q.q;
+  $("progressBar").style.width =
+    ((currentQuestion + 1) / questions.length * 100) + "%";
+
+  const container = $("optionsContainer");
+  container.replaceChildren();
+
+  q.o.forEach((option, index) => {
+    const label = document.createElement("label");
+    label.className = "option" + (answers[currentQuestion] === index ? " selected" : "");
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "answer";
+    radio.value = index;
+    radio.checked = answers[currentQuestion] === index;
+    radio.addEventListener("change", () => {
+      if (testSubmitted) return;
+      answers[currentQuestion] = index;
+      renderQuestion();
+    });
+
+    const text = document.createElement("span");
+    text.textContent = String.fromCharCode(65 + index) + ". " + option;
+
+    label.append(radio, text);
+    container.appendChild(label);
+  });
+
+  $("previousBtn").disabled = currentQuestion === 0;
+  $("nextBtn").disabled = currentQuestion === questions.length - 1;
+  $("answerStatus").textContent = answers[currentQuestion] === null
+    ? "No answer selected. You can skip this question or move to another question."
+    : "Your answer is saved.";
+}
+
+function previousQuestion() {
+  if (testSubmitted || currentQuestion <= 0) return;
+  currentQuestion--;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (testSubmitted || currentQuestion >= questions.length - 1) return;
+  currentQuestion++;
+  renderQuestion();
+}
+
+function skipQuestion() {
+  if (testSubmitted) return;
+  answers[currentQuestion] = null;
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    renderQuestion();
+  } else {
+    renderQuestion();
+    $("answerStatus").textContent = "This question is skipped. You are on the last question.";
+  }
+}
+
+function submitTest(autoSubmit = false) {
+  if (testSubmitted) return;
+
+  if (!autoSubmit) {
+    const confirmed = confirm("Are you sure you want to submit your test now?");
+    if (!confirmed) return;
+  }
+
+  testSubmitted = true;
+  clearInterval(timerInterval);
+
+  let correct = 0;
+  let wrong = 0;
+  let skipped = 0;
+
+  questions.forEach((q, index) => {
+    if (answers[index] === null) skipped++;
+    else if (answers[index] === q.a) correct++;
+    else wrong++;
+  });
+
+  const score = correct - wrong;
+
+  $("testSection").classList.add("hidden");
+  $("resultSection").classList.remove("hidden");
+
+  $("studentResult").textContent = "";
+  const nameLine = document.createElement("p");
+  nameLine.textContent = "Student Name: " + student;
+  const rollLine = document.createElement("p");
+  rollLine.textContent = "Roll Number: " + roll;
+  $("studentResult").append(nameLine, rollLine);
+
+  $("correctResult").textContent = correct;
+  $("wrongResult").textContent = wrong;
+  $("skipResult").textContent = skipped;
+  $("finalScore").textContent = score + " / 30";
+  $("submissionMessage").textContent = autoSubmit
+    ? "Your test was automatically submitted because the time is over."
+    : "Your test was submitted successfully.";
+
+  renderReview();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function renderReview() {
+  const review = $("reviewContainer");
+  review.replaceChildren();
+
+  questions.forEach((q, index) => {
+    const item = document.createElement("div");
+    item.className = "review-item";
+
+    const title = document.createElement("strong");
+    title.textContent = "Q" + (index + 1) + ". " + q.q;
+    item.appendChild(title);
+
+    const yourAnswer = document.createElement("p");
+    if (answers[index] === null) {
+      yourAnswer.textContent = "Your answer: Skipped";
+      yourAnswer.className = "wrong-text";
+    } else {
+      yourAnswer.textContent = "Your answer: " + q.o[answers[index]];
+      yourAnswer.className = answers[index] === q.a ? "correct-text" : "wrong-text";
+    }
+
+    const correctAnswer = document.createElement("p");
+    correctAnswer.textContent = "Correct answer: " + q.o[q.a];
+    correctAnswer.className = "correct-text";
+
+    item.append(yourAnswer, correctAnswer);
+    review.appendChild(item);
+  });
+}
+
+$("startBtn").addEventListener("click", startTest);
+$("previousBtn").addEventListener("click", previousQuestion);
+$("nextBtn").addEventListener("click", nextQuestion);
+$("skipBtn").addEventListener("click", skipQuestion);
+$("submitBtn").addEventListener("click", () => submitTest(false));
+</script>
+</body>
+</html>
